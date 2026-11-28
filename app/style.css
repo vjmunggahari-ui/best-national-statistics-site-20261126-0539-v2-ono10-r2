@@ -1,0 +1,114 @@
+/* WorldLedger v2 — ledger design: paper, ink, one teal accent, ruled tables. */
+:root{
+  --paper:#F7F7F2; --card:#FFFFFF; --ink:#1A2332; --ink-soft:#3D4A5C;
+  --muted:#6B7280; --line:#D8D5CC; --line-strong:#B9B5A8;
+  --teal:#0E6E6B; --teal-deep:#0A4F4D; --teal-tint:#E3EFED;
+  --amber:#C98A1B; --amber-tint:#F7ECD4; --red:#B3402E; --red-tint:#F7E3DE;
+  --radius:10px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+a{color:var(--teal-deep)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+/* header */
+header.site{border-bottom:3px double var(--line-strong);background:var(--paper)}
+.mast{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px 0 10px}
+.wordmark{font-size:34px;font-weight:700;letter-spacing:.2px;margin:0}
+.wordmark em{font-style:normal;color:var(--teal)}
+.edition{color:var(--muted);font-size:13px}
+nav.main{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 12px}
+nav.main a{display:inline-block;padding:8px 14px;border:1px solid var(--line);
+  border-radius:999px;text-decoration:none;color:var(--ink-soft);background:var(--card);font-size:14px}
+nav.main a[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+/* hero */
+.hero{padding:26px 0 8px}
+.hero h1{font-size:40px;line-height:1.12;margin:0 0 8px;max-width:22ch}
+.hero p.lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin:0 0 18px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+.count{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.count b{display:block;font-size:30px;line-height:1.1;color:var(--teal-deep)}
+.count span{font-size:13px;color:var(--muted)}
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);
+  border-radius:var(--radius);padding:14px 16px}
+.kpi .lab{font-size:13px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:700;line-height:1.15;margin:2px 0}
+.kpi .sub{font-size:12.5px;color:var(--muted)}
+.kpi.warn{border-top-color:var(--amber)}
+.kpi.warn .val{color:var(--red)}
+/* sections */
+section.view{display:none;padding:8px 0 40px}
+section.view.active{display:block}
+section.view h2{font-size:26px;margin:18px 0 4px}
+section.view .intro{color:var(--ink-soft);margin:0 0 16px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 18px}
+.card h3{margin:0 0 10px;font-size:19px}
+.verdict{border-left:4px solid var(--teal);background:var(--teal-tint);
+  padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px}
+.verdict.warn{border-left-color:var(--amber);background:var(--amber-tint)}
+.verdict b{color:var(--teal-deep)}
+/* controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:0 0 16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:600}
+.field select,.field input[type="search"]{padding:9px 10px;border:1px solid var(--line-strong);
+  border-radius:8px;background:#fff;min-width:170px}
+.field input[type="range"]{width:220px;accent-color:var(--teal)}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line-strong);
+  border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+.toggle[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{padding:7px 12px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;
+  cursor:pointer;font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--teal-tint);border-color:var(--teal);color:var(--teal-deep);font-weight:700}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:12.5px;color:var(--muted);text-transform:none;border-bottom:2px solid var(--line-strong)}
+tbody tr:hover{background:#FBFAF6}
+th button{background:none;border:0;padding:0;cursor:pointer;font-weight:700;color:var(--ink);font-size:12.5px}
+th button .arr{color:var(--teal)}
+.num{font-variant-numeric:tabular-nums}
+.best{color:var(--teal-deep);font-weight:700}
+.worst{color:var(--red)}
+.src{font-size:12px;color:var(--muted)}
+.table-scroll{overflow-x:auto}
+/* compare bars */
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:14px}
+.bar-track{height:14px;background:#EDECE6;border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-radius:7px}
+.bar-fill.alt{background:var(--amber)}
+.bar-row .bv{text-align:right;font-weight:700}
+/* trends */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);margin:0 0 10px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{font-size:11px;fill:var(--muted)}
+svg.chart .axis{stroke:var(--line-strong);stroke-width:1}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+/* sources */
+.src-list{display:grid;gap:10px}
+.src-item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.src-item b{font-size:15px}
+.src-item .yr{color:var(--muted);font-size:13px;text-align:right}
+.miss{color:var(--red);font-weight:600}
+footer.site{border-top:3px double var(--line-strong);padding:20px 0 34px;color:var(--muted);font-size:13.5px}
+footer.site p{margin:4px 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .hero h1{font-size:30px}
+  .counts,.kpis{grid-template-columns:repeat(2,1fr)}
+  .wordmark{font-size:28px}
+  .bar-row{grid-template-columns:110px 1fr 70px}
+  .field select,.field input[type="search"]{min-width:140px}
+  .field input[type="range"]{width:170px}
+}

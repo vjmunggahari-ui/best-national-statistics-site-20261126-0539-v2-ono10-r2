@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorldLedger — National Statistics, Open &amp; Sourced</title>
+<meta name="description" content="WorldLedger v2: 14 countries, 12 indicators, every figure traced to its publisher. Compare, trend and rank national statistics.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="mast">
+      <p class="wordmark serif">World<em>Ledger</em></p>
+      <span class="edition">National statistics, open &amp; sourced · v2 · 29 Nov 2026</span>
+    </div>
+    <nav class="main" aria-label="Sections">
+      <a href="#overview" data-nav="overview">Overview</a>
+      <a href="#compare" data-nav="compare">Compare</a>
+      <a href="#trends" data-nav="trends">Trends</a>
+      <a href="#rankings" data-nav="rankings">Rankings</a>
+      <a href="#sources" data-nav="sources">Sources &amp; methods</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main" aria-live="polite">
+  <div class="hero">
+    <h1 class="serif">Every number in this ledger can be checked.</h1>
+    <p class="lede">Fourteen countries, twelve indicators, six years of trends. Each figure names its publisher and its year — no invented precision, no dead ends.</p>
+    <div class="counts" id="hero-counts" aria-label="Coverage counts"></div>
+  </div>
+
+  <section class="view" id="view-overview" aria-labelledby="h-overview">
+    <h2 id="h-overview">Overview</h2>
+    <p class="intro">The ledger at a glance: the biggest, the richest per person, the longest-lived — and how complete the record is.</p>
+    <div class="kpis" id="kpi-strip"></div>
+    <div class="card">
+      <h3>Top of the ledger — by GDP per capita, 2023</h3>
+      <div class="table-scroll"><table id="top-table">
+        <thead><tr><th scope="col">Country</th><th scope="col">GDP / capita (US$)</th><th scope="col">Life exp. (yrs)</th><th scope="col">HDI</th><th scope="col">Source</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Coverage — countries × indicators × sources</h3>
+      <p class="src">All 14 countries carry all 12 indicators. A filled cell means a published figure with a named source and year.</p>
+      <div class="table-scroll"><table id="coverage-table">
+        <thead><tr><th scope="col">Country</th><th scope="col">Figures</th><th scope="col">Indicators</th><th scope="col">Publishers</th><th scope="col">Trend years</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+    <div class="verdict"><b>Data-quality verdict — Overview: strong.</b> 168 of 168 current figures present, all sourced, all rounded to published precision. Weakest cells: literacy years differ by country (2021–2023, UNESCO) and Nigeria's unemployment follows the NBS's revised methodology.</div>
+  </section>
+
+  <section class="view" id="view-compare" aria-labelledby="h-compare">
+    <h2 id="h-compare">Compare countries</h2>
+    <p class="intro">Pick any two to four countries. The table and the bars move together — the same figures, two views.</p>
+    <div class="controls">
+      <div class="field"><label for="cmp-pick">Countries (2–4)</label>
+        <select id="cmp-pick" multiple size="4" aria-describedby="cmp-hint"></select>
+      </div>
+      <div class="field"><label for="cmp-ind">Indicator</label><select id="cmp-ind"></select></div>
+    </div>
+    <p class="src" id="cmp-hint">Hold Ctrl (or Cmd) to pick more than one. Two to four countries, compared side by side.</p>
+    <div class="card"><h3 id="cmp-title">Side by side</h3>
+      <div class="table-scroll"><table id="cmp-table"><thead><tr></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card"><h3 id="cmp-bar-title">Bars</h3><div class="bars" id="cmp-bars"></div></div>
+    <div class="verdict"><b>Data-quality verdict — Compare: strong.</b> Every compared cell is a published figure; bars are scaled to the largest value in view, so a small country is never drawn as zero.</div>
+  </section>
+
+  <section class="view" id="view-trends" aria-labelledby="h-trends">
+    <h2 id="h-trends">Trends, 2019–2024</h2>
+    <p class="intro">Six years, one indicator at a time. Drag the year slider to read any year; the chart and the table agree.</p>
+    <div class="controls">
+      <div class="field"><label for="tr-country">Country</label><select id="tr-country"></select></div>
+      <div class="field"><label for="tr-ind">Indicator</label><select id="tr-ind"></select></div>
+      <div class="field"><label for="tr-year">Year: <output id="tr-year-out" for="tr-year">2024</output></label>
+        <input type="range" id="tr-year" min="2019" max="2024" step="1" value="2024" aria-valuemin="2019" aria-valuemax="2024" aria-valuenow="2024" aria-valuetext="2024">
+      </div>
+    </div>
+    <div class="card"><h3 id="tr-title">Trend</h3>
+      <div class="legend" id="tr-legend"></div>
+      <div id="tr-chart"></div>
+      <p class="src" id="tr-readout"></p>
+    </div>
+    <div class="card"><h3>Year by year</h3>
+      <div class="table-scroll"><table id="tr-table"><thead><tr><th scope="col">Year</th><th scope="col">Value</th><th scope="col">Change vs 2019</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="verdict"><b>Data-quality verdict — Trends: good, with a known dip.</b> Population and GDP per capita series are continuous 2019–2024. Life expectancy dips in 2020–2021 in most countries — that is the published COVID-era record, not a data error.</div>
+  </section>
+
+  <section class="view" id="view-rankings" aria-labelledby="h-rankings">
+    <h2 id="h-rankings">Rankings</h2>
+    <p class="intro">Sort any indicator. Flip the toggle to switch between totals and per-person figures where both exist.</p>
+    <div class="controls">
+      <div class="field"><label for="rk-ind">Indicator</label><select id="rk-ind"></select></div>
+      <div class="field"><label for="rk-search">Search countries</label>
+        <input type="search" id="rk-search" placeholder="Type a country name…" aria-label="Search countries">
+      </div>
+      <button class="toggle" id="rk-norm" type="button" aria-pressed="false">Per-capita view: off</button>
+    </div>
+    <div class="card"><h3 id="rk-title">Ranking</h3>
+      <div class="table-scroll"><table id="rk-table">
+        <thead><tr><th scope="col"><button type="button" data-sort="rank" aria-sort="ascending">Rank <span class="arr">▲</span></button></th>
+        <th scope="col"><button type="button" data-sort="name" aria-sort="none">Country <span class="arr"></span></button></th>
+        <th scope="col"><button type="button" data-sort="value" aria-sort="none">Value <span class="arr"></span></button></th>
+        <th scope="col">Source</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="src" id="rk-count"></p>
+    </div>
+    <div class="verdict"><b>Data-quality verdict — Rankings: strong.</b> Ranks are computed live from the same figures shown elsewhere; sorting, search and the per-capita toggle never change a figure, only its order or its units.</div>
+  </section>
+
+  <section class="view" id="view-sources" aria-labelledby="h-sources">
+    <h2 id="h-sources">Sources &amp; methods</h2>
+    <p class="intro">Where every number comes from, what is covered, and what is not — stated plainly.</p>
+    <div class="card"><h3>Publishers</h3><div class="src-list" id="src-list"></div></div>
+    <div class="card"><h3>Coverage accounting</h3><div id="coverage-accounting"></div></div>
+    <div class="card"><h3>What is NOT covered</h3>
+      <ul>
+        <li>No sub-national figures — national totals only.</li>
+        <li>No forecasts: every figure is a published outturn, never a projection.</li>
+        <li>No 2024 values for GDP, inflation or CO2 yet — the publishers had not released them when this ledger was compiled; the latest published year is shown instead.</li>
+        <li class="miss">Literacy: UNESCO's latest release year differs by country (2021–2023); the year is shown per indicator, not per country.</li>
+        <li class="miss">Nigeria's unemployment uses the National Bureau of Statistics' revised methodology (2023); it is not comparable with pre-2023 Nigerian figures.</li>
+      </ul>
+    </div>
+    <div class="verdict warn"><b>Data-quality verdict — Sources: honest, not complete.</b> Seven publishers, 420 figures, zero invented values. The gaps above are the price of that rule — a ledger that says what it does not know is worth more than one that guesses.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>WorldLedger v2 — a static ledger. No network requests, no tracking, no cookies. All figures are rounded published values; see Sources &amp; methods for the publishers.</p>
+    <p>Figures: World Bank WDI · IMF WEO · UN WPP 2024 · UNDP HDR 2023-24 · UNESCO UIS · ITU · Global Carbon Budget 2023.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
